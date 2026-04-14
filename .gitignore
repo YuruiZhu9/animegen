@@ -1,2 +1,19 @@
 # 环境变量
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Claude
+.claude/
+
+# 模型和大文件
+models/
+output/
+data/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
