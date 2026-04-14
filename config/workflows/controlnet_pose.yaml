@@ -1,0 +1,44 @@
+# ControlNet 姿势控制工作流
+# 使用 OpenPose 预处理 + ControlNet 生成
+
+id: controlnet_pose
+name: ControlNet 姿势控制
+description: 使用 OpenPose 提取姿势，然后用 ControlNet 生成图片
+version: 1.0.0
+
+# 全局参数
+parameters:
+  prompt: ""
+  negative_prompt: "lowres, bad anatomy, bad hands, text, error, missing fingers"
+  control_image: ""  # 姿势参考图片路径
+  control_type: "openpose"  # canny / depth / openpose / lineart
+  strength: 1.0
+  guidance_start: 0.0
+  guidance_end: 1.0
+  width: 768
+  height: 1024
+  steps: 25
+  cfg_scale: 7.0
+  seed: -1
+
+# 执行选项
+execution:
+  max_parallel_nodes: 1
+  stop_on_failure: true
+  timeout_seconds: 300
+
+# 节点定义
+nodes:
+  - id: generate
+    type: controlnet
+    name: ControlNet 生成
+    enabled: true
+    parameters: {}
+    dependencies: []
+
+  - id: save
+    type: save
+    name: 保存记录
+    enabled: true
+    parameters: {}
+    dependencies: [generate]

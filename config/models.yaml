@@ -1,0 +1,31 @@
+# animegen-v1 模型下载配置
+# 下载链接请根据实际来源更新
+
+models:
+  # Illustrious SDXL 动漫风格模型
+  illustrious_sdxl:
+    name: "Illustrious SDXL"
+    # HuggingFace 下载链接（示例，请替换为实际链接）
+    url: "https://huggingface.co/OnodaiOfIllustrious/illustrious-sdxl/resolve/main/illustrious-sdxl.safetensors"
+    # SHA256 校验和（待填写）
+    sha256: null
+    destination: "models/illustrious"
+    filename: "illustrious-sdxl.safetensors"
+    size_gb: 6.9
+
+  # PolyCoder 代码生成模型 (INT4 量化)
+  polycoder_int4:
+    name: "PolyCoder 0.4B INT4"
+    # 下载链接（示例，请替换为实际链接）
+    url: "https://example.com/polycoder-0.4b-int4.gguf"
+    sha256: null
+    destination: "models/poly"
+    filename: "polycoder-0.4b-int4.gguf"
+    size_gb: 0.3
+
+# 备用下载源配置
+mirrors:
+  huggingface:
+    - "https://huggingface.co"
+  civitai:
+    - "https://civitai.com"

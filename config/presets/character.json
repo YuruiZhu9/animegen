@@ -1,0 +1,30 @@
+{
+  "name": "character",
+  "description": "角色立绘预设 - 正面半身、高质量、细节丰富",
+  "tags": ["character", "portrait", "anime"],
+  "parameters": {
+    "width": 768,
+    "height": 1024,
+    "steps": 25,
+    "sampler_name": "DPM++ 2M Karras",
+    "cfg_scale": 7.0,
+    "seed": -1
+  },
+  "prompt_template": {
+    "prefix": "masterpiece, best quality, highres, anime style",
+    "style": "detailed face, detailed eyes, expressive, vibrant colors, clean lines",
+    "quality_tags": "sharp focus, professional illustration, 8k uhd, highly detailed",
+    "suffix": ""
+  },
+  "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, artist name, multiple views, comic, sketch, unfinished, mutation, deformed, ugly, bad proportions",
+  "prompt_replacements": {
+    "{view}": "upper body, cowboy shot",
+    "{expression}": "gentle smile",
+    "{outfit}": "casual clothes",
+    "{background}": "simple background"
+  },
+  "example_usage": {
+    "prompt": "{prefix}, 1girl, solo, {view}, {expression}, looking at viewer, {outfit}, {background}, {style}, {quality_tags}, {suffix}",
+    "description": "将 {view}, {expression}, {outfit}, {background} 替换为具体描述"
+  }
+}

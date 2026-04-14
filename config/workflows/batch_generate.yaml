@@ -1,0 +1,41 @@
+# 批量生成工作流
+# 一次生成多张图片用于比较
+
+id: batch_generate
+name: 批量生成
+description: 一次生成多张图片，支持随机种子
+version: 1.0.0
+
+# 全局参数
+parameters:
+  prompt: ""
+  negative_prompt: "lowres, bad anatomy, bad hands, text, error, missing fingers"
+  count: 4  # 生成数量
+  width: 512
+  height: 768
+  steps: 20
+  cfg_scale: 7.0
+  seed: -1  # -1 为随机种子
+  sampler: euler_a
+
+# 执行选项
+execution:
+  max_parallel_nodes: 4  # 批量节点可以并行
+  stop_on_failure: false
+  timeout_seconds: 600
+
+# 节点定义
+nodes:
+  - id: batch
+    type: batch_generate
+    name: 批量生成
+    enabled: true
+    parameters: {}
+    dependencies: []
+
+  - id: save
+    type: save
+    name: 保存记录
+    enabled: true
+    parameters: {}
+    dependencies: [batch]

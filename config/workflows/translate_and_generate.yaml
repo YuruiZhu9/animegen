@@ -1,0 +1,48 @@
+# 翻译并生成工作流
+# 将中文提示词翻译为英文后生成图片
+
+id: translate_and_generate
+name: 翻译并生成
+description: 将中文提示词翻译后生成图片
+version: 1.0.0
+
+# 全局参数
+parameters:
+  chinese_prompt: ""
+  negative_prompt: "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry"
+  width: 512
+  height: 768
+  steps: 20
+  cfg_scale: 7.0
+  sampler: euler_a
+  seed: -1
+
+# 执行选项
+execution:
+  max_parallel_nodes: 1
+  stop_on_failure: true
+  timeout_seconds: 300
+
+# 节点定义
+nodes:
+  - id: translate
+    type: translate
+    name: 翻译提示词
+    enabled: true
+    parameters:
+      input: "{{chinese_prompt}}"
+    dependencies: []
+
+  - id: generate
+    type: generate
+    name: 生成图片
+    enabled: true
+    parameters: {}
+    dependencies: [translate]
+
+  - id: save
+    type: save
+    name: 保存记录
+    enabled: true
+    parameters: {}
+    dependencies: [generate]

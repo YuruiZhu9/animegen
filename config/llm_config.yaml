@@ -1,0 +1,25 @@
+# LLM Service Configuration for PolyCoder
+model:
+  path: models/poly/polycoder-0.4b-int4.gguf
+  name: PolyCoder 0.4B INT4
+
+server:
+  host: 127.0.0.1
+  port: 8080
+  n_gpu_layers: -1  # -1 means all layers on GPU
+  n_ctx: 2048  # Context window size
+  temperature: 0.7
+  top_p: 0.9
+
+startup:
+  delay_after_sd: 30  # Wait 30 seconds after SD service starts
+  health_check_interval: 5  # Check every 5 seconds
+  health_check_timeout: 120  # Timeout after 120 seconds
+
+optimization:
+  idle_timeout: 300  # Release VRAM after 5 minutes of idle
+  low_vram_threshold: 90  # Don't start if VRAM usage exceeds 90%
+
+llama_cpp:
+  executable_path: llama-cpp/llama-server.exe
+  additional_args: []

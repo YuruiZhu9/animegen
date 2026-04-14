@@ -1,0 +1,40 @@
+# 简单生成工作流
+# 最基础的文本生成图片工作流
+
+id: simple_generate
+name: 简单生成
+description: 基础的文本生成图片工作流
+version: 1.0.0
+
+# 全局参数
+parameters:
+  prompt: ""
+  negative_prompt: "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry"
+  width: 512
+  height: 768
+  steps: 20
+  cfg_scale: 7.0
+  sampler: euler_a
+  seed: -1
+
+# 执行选项
+execution:
+  max_parallel_nodes: 1
+  stop_on_failure: true
+  timeout_seconds: 300
+
+# 节点定义
+nodes:
+  - id: generate
+    type: generate
+    name: 生成图片
+    enabled: true
+    parameters: {}
+    dependencies: []
+
+  - id: save
+    type: save
+    name: 保存记录
+    enabled: true
+    parameters: {}
+    dependencies: [generate]

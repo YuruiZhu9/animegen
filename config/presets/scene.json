@@ -1,0 +1,45 @@
+{
+  "name": "scene",
+  "description": "场景预设 - 风景、氛围感、背景艺术",
+  "tags": ["scene", "background", "landscape", "environment"],
+  "parameters": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 30,
+    "sampler_name": "DPM++ 2M SDE Karras",
+    "cfg_scale": 7.5,
+    "seed": -1
+  },
+  "prompt_template": {
+    "prefix": "masterpiece, best quality, highres, anime background art, studio ghibli style",
+    "style": "scenic, atmospheric, detailed environment, beautiful lighting, vibrant colors",
+    "quality_tags": "ultra detailed, 8k uhd, professional concept art, cinematic composition",
+    "suffix": ""
+  },
+  "negative_prompt": "lowres, bad quality, worst quality, jpeg artifacts, blurry, distorted, watermark, signature, text, error, sketch, unfinished, flat colors, low contrast, oversaturated, human, character, person, figures",
+  "prompt_replacements": {
+    "{time}": "daytime",
+    "{weather}": "clear sky",
+    "{location}": "countryside",
+    "{mood}": "peaceful, serene",
+    "{elements}": "flowers, grass, trees"
+  },
+  "example_usage": {
+    "prompt": "{prefix}, {location}, {time}, {weather}, {mood}, {elements}, {style}, {quality_tags}",
+    "description": "场景生成 - 适合背景、风景、环境艺术"
+  },
+  "variants": {
+    "nature": {
+      "prefix": "masterpiece, best quality, highres, anime background art, makoto shinkai style",
+      "style": "natural landscape, breathtaking scenery, lens flare, light rays"
+    },
+    "urban": {
+      "prefix": "masterpiece, best quality, highres, anime cityscape, cyberpunk style",
+      "style": "urban environment, neon lights, futuristic architecture, night scene"
+    },
+    "interior": {
+      "prefix": "masterpiece, best quality, highres, anime interior art",
+      "style": "cozy room, detailed furniture, warm lighting, domestic atmosphere"
+    }
+  }
+}

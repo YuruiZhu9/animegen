@@ -1,0 +1,39 @@
+# animegen-v1 API 配置
+
+api:
+  # API 服务地址
+  host: "127.0.0.1"
+  port: 8000
+
+  # 调试模式（自动重载）
+  debug: true
+
+  # CORS 允许的源
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+    - "http://127.0.0.1:3000"
+    - "http://127.0.0.1:8080"
+
+# 数据库配置
+database:
+  url: "sqlite:///./animegen.db"
+  echo: false  # 是否打印 SQL 语句
+
+# 服务超时配置
+timeouts:
+  sd_generation: 120  # SD 生成超时（秒）
+  llm_request: 60     # LLM 请求超时（秒）
+  health_check: 5     # 健康检查超时（秒）
+
+# 缓存配置
+cache:
+  enabled: true
+  ttl: 3600  # 缓存过期时间（秒）
+
+# API 认证配置
+auth:
+  enabled: false  # 开启后所有 API 需认证
+  # 可用的 API Keys（建议运行时通过环境变量注入）
+  keys:
+    - "animegen-dev-key-2026"

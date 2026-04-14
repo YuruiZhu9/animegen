@@ -1,0 +1,49 @@
+# 生成并放大工作流
+# 生成图片后进行 2 倍放大处理
+
+id: generate_and_upscale
+name: 生成并放大
+description: 生成图片后进行 2 倍放大
+version: 1.0.0
+
+# 全局参数
+parameters:
+  prompt: ""
+  negative_prompt: "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry"
+  width: 512
+  height: 768
+  steps: 20
+  cfg_scale: 7.0
+  sampler: euler_a
+  seed: -1
+  upscale_scale: 2
+
+# 执行选项
+execution:
+  max_parallel_nodes: 1
+  stop_on_failure: true
+  timeout_seconds: 600
+
+# 节点定义
+nodes:
+  - id: generate
+    type: generate
+    name: 生成图片
+    enabled: true
+    parameters: {}
+    dependencies: []
+
+  - id: upscale
+    type: upscale
+    name: 放大图片
+    enabled: true
+    parameters:
+      scale_factor: "{{upscale_scale}}"
+    dependencies: [generate]
+
+  - id: save
+    type: save
+    name: 保存记录
+    enabled: true
+    parameters: {}
+    dependencies: [upscale]

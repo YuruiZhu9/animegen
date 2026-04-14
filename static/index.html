@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimeGen — RTX4060 AI 制图工作站</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+      <div class="nav-brand">AnimeGen</div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="generate">生成</button>
+        <button class="nav-tab" data-tab="gallery">画廊</button>
+        <button class="nav-tab" data-tab="workflow">工作流</button>
+        <button class="nav-tab" data-tab="settings">设置</button>
+      </div>
+      <div class="nav-status" id="systemStatus">
+        <span class="status-dot offline" id="statusDot"></span>
+        <span id="statusText">连接中...</span>
+      </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- ========== 生成页面 ========== -->
+      <section class="tab-content active" id="tab-generate">
+        <div class="panel">
+          <h2>文生图</h2>
+          <div class="form-group">
+            <label for="prompt">提示词 Prompt</label>
+            <textarea id="prompt" rows="4" placeholder="1girl, solo, long hair, school uniform, classroom, masterpiece, best quality"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="negativePrompt">负向提示词</label>
+            <textarea id="negativePrompt" rows="2" placeholder="lowres, bad anatomy, bad hands, text, error, missing fingers"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="steps">步数</label>
+              <input type="number" id="steps" value="25" min="1" max="150">
+            </div>
+            <div class="form-group">
+              <label for="cfgScale">CFG Scale</label>
+              <input type="number" id="cfgScale" value="7.0" step="0.5" min="1" max="30">
+            </div>
+            <div class="form-group">
+              <label for="seed">种子 (-1 随机)</label>
+              <input type="number" id="seed" value="-1" min="-1">
+            </div>
+            <div class="form-group">
+              <label for="sampler">采样器</label>
+              <select id="sampler">
+                <option value="DPM++ 2M Karras">DPM++ 2M Karras</option>
+                <option value="Euler a">Euler a</option>
+                <option value="Euler">Euler</option>
+                <option value="DDIM">DDIM</option>
+                <option value="PLMS">PLMS</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="width">宽度</label>
+              <input type="number" id="width" value="1024" min="256" step="64">
+            </div>
+            <div class="form-group">
+              <label for="height">高度</label>
+              <input type="number" id="height" value="1024" min="256" step="64">
+            </div>
+            <div class="form-group">
+              <label for="modelSelect">模型</label>
+              <select id="modelSelect">
+                <option value="">加载中...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="loraSelect">LoRA (可选)</label>
+            <select id="loraSelect">
+              <option value="">不使用</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnGenerate" onclick="generate()">生成图片</button>
+            <button class="btn btn-secondary" id="btnTranslate" onclick="translatePrompt()">LLM 翻译</button>
+          </div>
+        </div>
+
+        <!-- 生成结果 -->
+        <div class="panel" id="generateResult" style="display:none">
+          <h2>生成结果</h2>
+          <div class="result-grid">
+            <div class="result-item">
+              <img id="resultImage" src="" alt="生成结果">
+              <div class="result-info">
+                <span id="resultSeed">Seed: -1</span>
+                <button class="btn-small" onclick="saveToGallery()">保存到画廊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 画廊页面 ========== -->
+      <section class="tab-content" id="tab-gallery">
+        <div class="panel">
+          <h2>图片画廊</h2>
+          <div class="form-row">
+            <div class="form-group" style="flex:1">
+              <input type="text" id="gallerySearch" placeholder="搜索提示词或标签...">
+            </div>
+            <button class="btn btn-secondary" onclick="loadGallery()">搜索</button>
+            <button class="btn btn-secondary" onclick="showFavorites()">收藏</button>
+          </div>
+          <div id="galleryStats" class="stats-row"></div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="pagination" id="galleryPagination"></div>
+      </section>
+
+      <!-- ========== 工作流页面 ========== -->
+      <section class="tab-content" id="tab-workflow">
+        <div class="panel">
+          <h2>工作流引擎</h2>
+          <div class="form-group">
+            <label for="workflowSelect">选择工作流</label>
+            <select id="workflowSelect" onchange="loadWorkflowParams()">
+              <option value="">加载中...</option>
+            </select>
+          </div>
+          <div id="workflowParams"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnExecuteWorkflow" onclick="executeWorkflow()">执行工作流</button>
+          </div>
+        </div>
+        <div class="panel" id="workflowResult" style="display:none">
+          <h2>执行结果</h2>
+          <div id="workflowResultContent"></div>
+        </div>
+      </section>
+
+      <!-- ========== 设置页面 ========== -->
+      <section class="tab-content" id="tab-settings">
+        <div class="panel">
+          <h2>系统设置</h2>
+          <div class="form-group">
+            <label for="apiKeyInput">API Key</label>
+            <input type="password" id="apiKeyInput" placeholder="输入 API Key">
+            <small>用于认证 API 请求，可从配置文件获取</small>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="saveApiKey()">保存</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>服务状态</h2>
+          <div id="serviceStatus">
+            <div class="status-item">
+              <span>SD WebUI</span>
+              <span class="status-dot offline" id="sdStatus"></span>
+            </div>
+            <div class="status-item">
+              <span>LLM 服务</span>
+              <span class="status-dot offline" id="llmStatus"></span>
+            </div>
+            <div class="status-item">
+              <span>VRAM</span>
+              <span id="vramInfo">-</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="checkSystemStatus()">刷新状态</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>关于</h2>
+          <p>AnimeGen v1.4.0</p>
+          <p>RTX4060 AI 二次元制图工作站</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

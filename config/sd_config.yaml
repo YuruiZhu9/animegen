@@ -1,0 +1,93 @@
+# animegen-v1 SD WebUI RTX 4060 8GB 最优配置
+# 针对 Illustrious SDXL 模型优化
+
+# 模型配置
+model:
+  # 模型路径
+  checkpoint_dir: "models/illustrious"
+  # 默认模型文件名
+  default_checkpoint: "illustrious-sdxl.safetensors"
+
+# 显存优化配置 (RTX 4060 8GB)
+memory:
+  # 中等显存模式 - 适合 SDXL + 8GB VRAM
+  medvram_sdxl: true
+  # 启用 xFormers 注意力加速
+  xformers: true
+  # 量化精度
+  precision: "fp16"
+  # 启用注意力切片
+  attention_slice: true
+  # 批处理大小
+  batch_size: 1
+
+# 图像生成配置
+generation:
+  # 分辨率上限 (8GB VRAM 建议)
+  max_width: 1024
+  max_height: 1024
+  # 默认分辨率
+  default_width: 1024
+  default_height: 1024
+
+  # 采样器配置
+  sampler:
+    # 默认采样器 - DPM++ 2M Karras 是质量和速度的最佳平衡
+    default: "DPM++ 2M Karras"
+    # 备选采样器
+    alternatives:
+      - "DPM++ 2M SDE Karras"
+      - "DPM++ SDE Karras"
+      - "Euler a"
+
+  # 采样步数
+  steps:
+    default: 25
+    min: 15
+    max: 50
+
+  # CFG Scale (提示词相关性)
+  cfg_scale:
+    default: 7.0
+    min: 3.0
+    max: 15.0
+
+# 高分辨率修复 (8GB VRAM 谨慎使用)
+high_res_fix:
+  enabled: false  # 默认关闭，显存紧张时保持关闭
+  # 启用时的配置
+  upscale_factor: 1.5
+  upscaler: "R-ESRGAN 4x+"
+  denoising_strength: 0.35
+
+# WebUI API 配置
+api:
+  enabled: true
+  port: 7860
+  host: "127.0.0.1"
+  # API 允许的 CORS 源
+  allow_cors: true
+
+# 输出配置
+output:
+  # 输出目录
+  directory: "output"
+  # 子目录结构
+  structure:
+    images: "output/images"
+    grids: "output/grids"
+    extras: "output/extras"
+
+# 性能监控
+monitoring:
+  # 启用显存监控
+  vram_monitor: true
+  # 显存警告阈值
+  vram_warning_threshold: 0.9
+  # 显存清理阈值
+  vram_cleanup_threshold: 0.85
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/sd_engine.log"

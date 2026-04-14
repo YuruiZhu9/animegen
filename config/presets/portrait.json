@@ -1,0 +1,48 @@
+{
+  "name": "portrait",
+  "description": "头像预设 - 面部特写、表情丰富",
+  "tags": ["portrait", "avatar", "face", "icon"],
+  "parameters": {
+    "width": 512,
+    "height": 768,
+    "steps": 25,
+    "sampler_name": "DPM++ 2M Karras",
+    "cfg_scale": 7.0,
+    "seed": -1
+  },
+  "prompt_template": {
+    "prefix": "masterpiece, best quality, highres, anime portrait",
+    "style": "detailed face, detailed eyes, expressive eyes, beautiful eyes, detailed eyelashes, soft lighting, clean skin",
+    "quality_tags": "sharp focus, professional, 8k uhd, highly detailed face",
+    "suffix": ""
+  },
+  "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, artist name, multiple views, comic, sketch, unfinished, mutation, deformed, ugly, bad proportions, bad face, poorly drawn face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck",
+  "prompt_replacements": {
+    "{expression}": "gentle smile",
+    "{eyes}": "detailed beautiful eyes",
+    "{hair}": "flowing hair",
+    "{accessory}": "hair accessory",
+    "background_style": "simple colored background"
+  },
+  "example_usage": {
+    "prompt": "{prefix}, 1girl, solo, close-up, face, {expression}, {eyes}, {hair}, {accessory}, {background_style}, {style}, {quality_tags}",
+    "description": "头像/图标生成 - 适合社交媒体头像、角色特写"
+  },
+  "avatar_variants": {
+    "square_512": {
+      "width": 512,
+      "height": 512,
+      "description": "方形头像 512x512"
+    },
+    "square_768": {
+      "width": 768,
+      "height": 768,
+      "description": "高清方形头像 768x768"
+    },
+    "portrait_512x768": {
+      "width": 512,
+      "height": 768,
+      "description": "竖版头像 512x768"
+    }
+  }
+}
